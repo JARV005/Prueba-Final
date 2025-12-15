@@ -1,0 +1,13 @@
+﻿# .NET
+**/bin/
+**/obj/
+
+# Config
+appsettings.json
+appsettings.*.json
+.env
+
+# IDE
+.vs/
+.idea/
+.vscode/

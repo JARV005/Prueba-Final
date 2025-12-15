@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: talentoplus-db
+    environment:
+      POSTGRES_DB: TalentoPlusDB
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Talento123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - talentoplus-network
+
+  api:
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.API/Dockerfile
+    container_name: talentoplus-api
+    depends_on:
+      - postgres
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=69.62.87.141;Port=5432;Database=TalentoPlusDB;Username=admin;Password=JARV6060"
+    ports:
+      - "5281:80"
+    networks:
+      - talentoplus-network
+
+  web:
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.Web/Dockerfile
+    container_name: talentoplus-web
+    depends_on:
+      - api
+    ports:
+      - "5282:80"
+    networks:
+      - talentoplus-network
+
+volumes:
+  postgres_data:
+
+networks:
+  talentoplus-network:
+    driver: bridge

@@ -1,0 +1,31 @@
+﻿services:
+  talentoplus.api:
+    image: talentoplus.api
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.API/Dockerfile
+
+  talentoplus.application:
+    image: talentoplus.application
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.Application/Dockerfile
+
+  talentoplus.domain:
+    image: talentoplus.domain
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.Domain/Dockerfile
+
+  talentoplus.infrastructure:
+    image: talentoplus.infrastructure
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.Infrastructure/Dockerfile
+
+  talentoplus.web:
+    image: talentoplus.web
+    build:
+      context: .
+      dockerfile: src/TalentoPlus.Web/Dockerfile
+

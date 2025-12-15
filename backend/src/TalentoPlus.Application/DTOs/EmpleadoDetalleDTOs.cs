@@ -1,0 +1,32 @@
+namespace TalentoPlus.Application.DTOs
+{
+    public class EmpleadoDetalleDto
+    {
+        public int Id { get; set; }
+        public string NumeroDocumento { get; set; } = string.Empty;
+        public string TipoDocumento { get; set; } = string.Empty;
+        public string Nombres { get; set; } = string.Empty;
+        public string Apellidos { get; set; } = string.Empty;
+        public DateTime FechaNacimiento { get; set; }
+        public string Genero { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telefono { get; set; } = string.Empty;
+        public string Direccion { get; set; } = string.Empty;
+        public string CodigoEmpleado { get; set; } = string.Empty;
+        public DateTime FechaIngreso { get; set; }
+        public decimal Salario { get; set; }
+        public string TipoContrato { get; set; } = string.Empty;
+        public int DepartamentoId { get; set; }
+        public string DepartamentoNombre { get; set; } = string.Empty;
+        public int CargoId { get; set; }
+        public string CargoNombre { get; set; } = string.Empty;
+        public int NivelEducativoId { get; set; }
+        public string NivelEducativoNombre { get; set; } = string.Empty;
+        public string Estado { get; set; } = string.Empty;
+        public string PerfilProfesional { get; set; } = string.Empty;
+        public string Habilidades { get; set; } = string.Empty;
+        public string Experiencia { get; set; } = string.Empty;
+        public bool Activo { get; set; }
+        public DateTime? FechaActivacion { get; set; }
+    }
+}
